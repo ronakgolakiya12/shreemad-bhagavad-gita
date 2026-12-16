@@ -19,14 +19,14 @@ export function ShlokaCard({ shloka, onPress }: { shloka: Shloka; onPress: () =>
   );
 }
 
-export function ShlokaListItem({ n, onPress }: { n: number; onPress: () => void }) {
+export function ShlokaTile({ n, onPress }: { n: number; onPress: () => void }) {
   const t = useTheme();
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.row, { backgroundColor: t.card, borderColor: t.border, opacity: pressed ? 0.85 : 1 }]}>
-      <View style={[styles.badge, { borderColor: t.gold }]}><Text style={{ color: t.accent, fontFamily: fonts.devaBold, fontSize: 15, lineHeight: 24 }}>{deva(n)}</Text></View>
-      <Text style={{ flex: 1, color: t.text, fontFamily: fonts.devaBold, fontSize: 17, lineHeight: 28 }}>श्लोक {deva(n)}</Text>
-      <Text style={{ color: t.gold, fontSize: 22, lineHeight: 26 }}>›</Text>
-    </Pressable>
+    <View style={styles.tileWrap}>
+      <Pressable onPress={onPress} style={({ pressed }) => [styles.tile, { backgroundColor: t.card, borderColor: t.border, opacity: pressed ? 0.8 : 1 }]}>
+        <Text style={{ color: t.accent, fontFamily: fonts.devaBold, fontSize: 20, lineHeight: 32 }}>{deva(n)}</Text>
+      </Pressable>
+    </View>
   );
 }
 
@@ -35,6 +35,6 @@ const styles = StyleSheet.create({
   tagRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 6 },
   line: { flex: 1, height: 1, opacity: 0.45 },
   tag: { fontSize: 13, lineHeight: 24 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 14, borderWidth: 1, marginBottom: 8 },
-  badge: { width: 36, height: 36, borderRadius: 18, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  tileWrap: { width: '25%', padding: 4 },
+  tile: { aspectRatio: 1, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', elevation: 1 },
 });

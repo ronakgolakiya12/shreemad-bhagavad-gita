@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Mandala } from '../components/Mandala';
+import { Image } from 'expo-image';
 import { useI18n } from '../i18n';
 import { LANGS } from '../i18n/strings';
 import { useAppStore } from '../store/useAppStore';
@@ -98,7 +98,7 @@ export default function SettingsScreen() {
 
       <Card title={tr('about')} icon="information-circle-outline">
         <View style={styles.brand}>
-          <Mandala size={64} opacity={0.9} />
+          <Image source={require('../assets/images/logo.png')} style={{ width: 84, height: 84, borderRadius: 20 }} contentFit="cover" />
           <Text style={{ color: t.text, fontFamily: f.bold, fontSize: 18, lineHeight: 28, textAlign: 'center', marginTop: 4 }}>{tr('appTitle')}</Text>
           <Text style={{ color: t.sub, fontFamily: f.reg, fontSize: 12, lineHeight: 20 }}>{tr('version')} {n('1.0.0')}</Text>
           <View style={[styles.badge, { backgroundColor: 'rgba(46,160,67,0.14)', marginTop: 10, marginBottom: 0 }]}>

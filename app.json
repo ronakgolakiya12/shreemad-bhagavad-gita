@@ -10,13 +10,13 @@
     "plugins": [
       "expo-router",
       "expo-font",
-      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "backgroundColor": "#172747", "resizeMode": "contain" }]
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "backgroundColor": "#13284d", "resizeMode": "contain" }]
     ],
     "ios": { "supportsTablet": true, "bundleIdentifier": "com.shreemad.bhagvatgeeta" },
     "android": {
       "package": "com.shreemad.bhagvatgeeta",
       "adaptiveIcon": {
-        "backgroundColor": "#172747",
+        "backgroundColor": "#13284d",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"

@@ -30,7 +30,7 @@ export default function SplashScreen() {
       <Image source={require('../assets/images/krishna-arjuna-splash.png')} style={StyleSheet.absoluteFill} contentFit="cover" />
       <LinearGradient colors={['rgba(14,24,48,0.55)', 'transparent', 'rgba(14,24,48,0.85)']} style={StyleSheet.absoluteFill} />
       <View style={styles.top}>
-        <Text style={styles.title}>श्रीमद्भगवद्गीता</Text>
+        <Text style={styles.title}>श्रीमद्‌भगवद्‌गीता</Text>
       </View>
       <ActivityIndicator color={palette.gold} style={styles.spinner} />
     </Animated.View>

@@ -35,7 +35,7 @@ export default function ChaptersScreen() {
         ListHeaderComponent={
           <LinearGradient colors={['#172747', '#2a3f73']} style={styles.hero}>
             <View style={styles.mandala}><Mandala size={220} opacity={0.22} /></View>
-            <Text style={styles.heroTitle}>॥ श्रीमद्भगवद्गीता ॥</Text>
+            <Text style={styles.heroTitle}>॥ श्रीमद्‌भगवद्‌गीता ॥</Text>
             <Text style={styles.heroSub}>अठारह अध्याय · सात सौ श्लोक</Text>
             <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
               {lastRead && getShloka(lastRead.chapter, lastRead.shloka) && <Card primary label="पठन जारी रखें" c={lastRead.chapter} s={lastRead.shloka} />}

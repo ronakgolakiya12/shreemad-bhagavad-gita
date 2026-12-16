@@ -24,7 +24,7 @@ export default function ShlokaDetailScreen() {
   const prev = adjacent(ref, -1), next = adjacent(ref, 1);
   const go = (r: typeof ref | null) => r && router.replace({ pathname: '/shloka/[chapter]/[shloka]', params: { chapter: r.chapter, shloka: r.shloka } });
   const saved = bookmarks.includes(key(ref));
-  const text = `श्रीमद्भगवद्गीता ${ref.chapter}.${ref.shloka}\n\n${s.sanskrit}\n\n${s.gujaratiShloka}`;
+  const text = `श्रीमद्‌भगवद्‌गीता ${ref.chapter}.${ref.shloka}\n\n${s.sanskrit}\n\n${s.gujaratiShloka}`;
   const flash = (m: string) => { setNote(m); setTimeout(() => setNote(''), 1400); };
 
   const Icon = ({ name, onPress, color, disabled }: { name: keyof typeof Ionicons.glyphMap; onPress: () => void; color?: string; disabled?: boolean }) => (

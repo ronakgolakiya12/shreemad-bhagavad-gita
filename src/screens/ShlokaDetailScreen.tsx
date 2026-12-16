@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { PanResponder, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { LanguageSection } from '../components/LanguageSection';
 import { Mandala } from '../components/Mandala';
 import { useAppStore } from '../store/useAppStore';
@@ -20,11 +20,21 @@ export default function ShlokaDetailScreen() {
   const { fontScale, setFontScale, bookmarks, toggleBookmark, addHistory } = useAppStore();
   const [note, setNote] = useState('');
 
+  // swipe: left = next shloka, right = previous (horizontal-dominant drags only, so vertical scrolling is untouched)
+  const nav = useRef<{ prev: () => void; next: () => void }>({ prev: () => {}, next: () => {} });
+  const pan = useRef(
+    PanResponder.create({
+      onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 24 && Math.abs(g.dx) > Math.abs(g.dy) * 2,
+      onPanResponderRelease: (_, g) => { if (g.dx < -70) nav.current.next(); else if (g.dx > 70) nav.current.prev(); },
+    }),
+  ).current;
+
   useEffect(() => { if (s) addHistory(ref); }, [ref.chapter, ref.shloka]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!s) return null;
 
   const prev = adjacent(ref, -1), next = adjacent(ref, 1);
   const go = (r: typeof ref | null) => r && router.replace({ pathname: '/shloka/[chapter]/[shloka]', params: { chapter: r.chapter, shloka: r.shloka } });
+  nav.current = { prev: () => go(prev), next: () => go(next) };
   const saved = bookmarks.includes(key(ref));
   const text = `${tr('appTitle')} ${ref.chapter}.${ref.shloka}\n\n${s.sanskrit}\n\n${s.gujaratiShloka}`;
   const flash = (m: string) => { setNote(m); setTimeout(() => setNote(''), 1400); };
@@ -38,6 +48,7 @@ export default function ShlokaDetailScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Stack.Screen options={{ title: getChapter(ref.chapter)!.chapterNameSanskrit }} />
+      <View style={{ flex: 1 }} {...pan.panHandlers}>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 110 }}>
         <View style={styles.progressRow}>
           <Text style={{ color: t.sub, fontFamily: f.reg, fontSize: 13, lineHeight: 22 }}>{tr('chapter')} {n(ref.chapter)}</Text>
@@ -56,6 +67,7 @@ export default function ShlokaDetailScreen() {
         <LanguageSection title={tr('gujaratiExp')} badge="ગુ" text={s.gujaratiExplanation} kind="guj" />
         <LanguageSection title={tr('englishExp')} badge="En" text={s.englishExplanation} kind="latin" />
       </ScrollView>
+      </View>
 
       <View style={[styles.bar, { backgroundColor: t.card, borderColor: t.border }]}>
         {!!note && <View pointerEvents="none" style={styles.toastWrap}><Text style={[styles.toast, { backgroundColor: t.text, color: t.bg, fontFamily: f.reg }]}>{note}</Text></View>}

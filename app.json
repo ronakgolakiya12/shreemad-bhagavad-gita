@@ -21,11 +21,11 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.shreemad.bhagvatgeeta",
+      "bundleIdentifier": "com.shreemad.bhagavadgita",
       "buildNumber": "1"
     },
     "android": {
-      "package": "com.shreemad.bhagvatgeeta",
+      "package": "com.shreemad.bhagavadgita",
       "adaptiveIcon": {
         "backgroundColor": "#13284d",
         "foregroundImage": "./assets/android-icon-foreground.png",

@@ -16,7 +16,7 @@ export default function Layout() {
   return (
     <>
       <StatusBar style={t.dark ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerStyle: { backgroundColor: t.card }, headerTintColor: t.text, headerTitleStyle: { fontFamily: fonts.devaBold }, contentStyle: { backgroundColor: t.bg }, animation: 'slide_from_right' }}>
+      <Stack screenOptions={{ headerStyle: { backgroundColor: t.card }, headerTintColor: t.text, headerTitleStyle: { fontFamily: fonts.devaBold, fontSize: 18 }, headerTitleAlign: 'left', contentStyle: { backgroundColor: t.bg }, animation: 'slide_from_right' }}>
         <Stack.Screen name="index" options={{ headerShown: false, animation: 'fade' }} />
         <Stack.Screen name="chapters" options={{ title: '', headerBackVisible: false, animation: 'fade' }} />
         <Stack.Screen name="search" options={{ title: 'खोजें' }} />

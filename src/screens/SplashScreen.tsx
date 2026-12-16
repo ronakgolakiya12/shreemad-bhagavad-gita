@@ -7,7 +7,7 @@ import { Mandala } from '../components/Mandala';
 import { useAppStore } from '../store/useAppStore';
 import { fonts, palette } from '../theme';
 
-const MIN_MS = 2200;
+const MIN_MS = 1800;
 
 export default function SplashScreen() {
   const router = useRouter();
@@ -15,7 +15,6 @@ export default function SplashScreen() {
   const fade = useRef(new Animated.Value(0)).current; // whole screen
   const zoom = useRef(new Animated.Value(0)).current; // slow cinematic push-in
   const rise = useRef(new Animated.Value(0)).current; // title block
-  const bar = useRef(new Animated.Value(0)).current; // loading line
   const start = useRef(Date.now()).current;
   const leaving = useRef(false);
 
@@ -23,8 +22,7 @@ export default function SplashScreen() {
     Animated.timing(fade, { toValue: 1, duration: 700, useNativeDriver: true }).start();
     Animated.timing(zoom, { toValue: 1, duration: 4000, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
     Animated.timing(rise, { toValue: 1, duration: 1100, delay: 400, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
-    Animated.timing(bar, { toValue: 1, duration: MIN_MS, easing: Easing.inOut(Easing.quad), useNativeDriver: true }).start();
-  }, [fade, zoom, rise, bar]);
+  }, [fade, zoom, rise]);
 
   useEffect(() => {
     if (!hydrated || leaving.current) return;
@@ -49,10 +47,6 @@ export default function SplashScreen() {
         </View>
         <Text style={styles.sub}>श्रीकृष्ण अर्जुन संवाद</Text>
       </Animated.View>
-
-      <View style={styles.track}>
-        <Animated.View style={[styles.fill, { transform: [{ scaleX: bar }] }]} />
-      </View>
     </Animated.View>
   );
 }
@@ -65,6 +59,4 @@ const styles = StyleSheet.create({
   line: { width: 54, height: 1, backgroundColor: palette.gold, opacity: 0.7 },
   dot: { color: palette.gold, fontSize: 10 },
   sub: { color: palette.cream, fontFamily: fonts.deva, fontSize: 16, lineHeight: 28, opacity: 0.9, letterSpacing: 0.5 },
-  track: { position: 'absolute', bottom: 64, alignSelf: 'center', width: 120, height: 3, borderRadius: 2, backgroundColor: 'rgba(255,248,233,0.2)', overflow: 'hidden' },
-  fill: { flex: 1, backgroundColor: palette.gold, transformOrigin: 'left' } as object,
 });

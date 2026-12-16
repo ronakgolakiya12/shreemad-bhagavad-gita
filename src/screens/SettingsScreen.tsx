@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Mandala } from '../components/Mandala';
 import { useI18n } from '../i18n';
 import { LANGS } from '../i18n/strings';
 import { useAppStore } from '../store/useAppStore';
@@ -53,7 +54,7 @@ export default function SettingsScreen() {
             const on = language === l.key;
             return (
               <Pressable key={l.key} onPress={() => setLanguage(l.key)} style={[styles.segItem, on && { backgroundColor: t.accent }]}>
-                <Text style={{ color: on ? '#fff' : t.sub, fontFamily: l.key === 'gu' ? fonts.gujBold : fonts.devaBold, fontSize: 15, lineHeight: 22, includeFontPadding: false }}>{l.native}</Text>
+                <Text style={{ color: on ? '#fff' : t.sub, fontFamily: l.key === 'gu' ? fonts.gujBold : l.key === 'en' ? fonts.latinBold : fonts.devaBold, fontSize: 15, lineHeight: 22, includeFontPadding: false }}>{l.native}</Text>
               </Pressable>
             );
           })}
@@ -96,14 +97,21 @@ export default function SettingsScreen() {
       </Card>
 
       <Card title={tr('about')} icon="information-circle-outline">
-        <View style={[styles.badge, { backgroundColor: 'rgba(46,160,67,0.14)' }]}>
-          <Ionicons name="airplane-outline" size={16} color="#2ea043" />
-          <Text style={[devaNudge, { color: '#2ea043', fontFamily: f.bold, fontSize: 13, lineHeight: 18, includeFontPadding: false }]}>{tr('offline')}</Text>
+        <View style={styles.brand}>
+          <Mandala size={64} opacity={0.9} />
+          <Text style={{ color: t.text, fontFamily: f.bold, fontSize: 18, lineHeight: 28, textAlign: 'center', marginTop: 4 }}>{tr('appTitle')}</Text>
+          <Text style={{ color: t.sub, fontFamily: f.reg, fontSize: 12, lineHeight: 20 }}>{tr('version')} {n('1.0.0')}</Text>
+          <View style={[styles.badge, { backgroundColor: 'rgba(46,160,67,0.14)', marginTop: 10, marginBottom: 0 }]}>
+            <Ionicons name="airplane-outline" size={16} color="#2ea043" />
+            <Text style={[devaNudge, { color: '#2ea043', fontFamily: f.bold, fontSize: 13, lineHeight: 18, includeFontPadding: false }]}>{tr('offline')}</Text>
+          </View>
         </View>
-        {(['about1', 'about2', 'about3', 'about4'] as const).map((k) => (
-          <Text key={k} style={{ color: t.sub, fontFamily: f.reg, fontSize: 13, lineHeight: 24, marginTop: 4 }}>•  {tr(k)}</Text>
+        {([['about1', 'book-outline'], ['about2', 'document-text-outline'], ['about3', 'language-outline'], ['about4', 'image-outline']] as const).map(([k, icon], i) => (
+          <View key={k} style={[styles.info, i > 0 && { borderTopWidth: 1, borderTopColor: t.border }]}>
+            <View style={[styles.infoIcon, { backgroundColor: soft }]}><Ionicons name={icon} size={16} color={t.sub} /></View>
+            <Text style={{ flex: 1, color: t.sub, fontFamily: f.reg, fontSize: 13, lineHeight: 22 }}>{tr(k)}</Text>
+          </View>
         ))}
-        <Text style={{ color: t.sub, fontFamily: f.reg, fontSize: 12, lineHeight: 22, marginTop: 10 }}>{tr('version')} {n('1.0.0')}</Text>
       </Card>
     </ScrollView>
   );
@@ -123,5 +131,8 @@ const styles = StyleSheet.create({
   preview: { marginTop: 12, borderRadius: 16, borderWidth: 1, padding: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 52, borderWidth: 1, borderRadius: 14, paddingHorizontal: 10, marginBottom: 8 },
   count: { minWidth: 28, height: 24, borderRadius: 12, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center' },
+  brand: { alignItems: 'center', paddingBottom: 14 },
+  info: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
+  infoIcon: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   badge: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', height: 32, borderRadius: 16, paddingHorizontal: 12, marginBottom: 8 },
 });

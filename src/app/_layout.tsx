@@ -1,5 +1,6 @@
 import { NotoSansGujarati_400Regular, NotoSansGujarati_700Bold } from '@expo-google-fonts/noto-sans-gujarati';
 import { NotoSerifDevanagari_400Regular, NotoSerifDevanagari_700Bold, useFonts } from '@expo-google-fonts/noto-serif-devanagari';
+import { Outfit_400Regular, Outfit_500Medium, Outfit_600SemiBold } from '@expo-google-fonts/outfit';
 import * as SplashScreen from 'expo-splash-screen';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -13,7 +14,7 @@ SplashScreen.preventAutoHideAsync();
 export default function Layout() {
   const t = useTheme();
   const { t: tr } = useI18n();
-  const [ready] = useFonts({ NotoSerifDevanagari_400Regular, NotoSerifDevanagari_700Bold, NotoSansGujarati_400Regular, NotoSansGujarati_700Bold });
+  const [ready] = useFonts({ NotoSerifDevanagari_400Regular, NotoSerifDevanagari_700Bold, NotoSansGujarati_400Regular, NotoSansGujarati_700Bold, Outfit_400Regular, Outfit_500Medium, Outfit_600SemiBold });
   useEffect(() => { if (ready) SplashScreen.hideAsync(); }, [ready]);
   if (!ready) return null;
   return (
@@ -21,7 +22,7 @@ export default function Layout() {
       <StatusBar style={t.dark ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerStyle: { backgroundColor: t.bg }, headerShadowVisible: false, headerTintColor: t.text, headerTitle: ({ children }) => <HeaderTitle>{children}</HeaderTitle>, headerTitleAlign: 'left', contentStyle: { backgroundColor: t.bg }, animation: 'slide_from_right' }}>
         <Stack.Screen name="index" options={{ headerShown: false, animation: 'fade' }} />
-        <Stack.Screen name="chapters" options={{ title: '', headerBackVisible: false, animation: 'fade' }} />
+        <Stack.Screen name="chapters" options={{ title: tr('appTitle'), headerBackVisible: false, animation: 'fade' }} />
         <Stack.Screen name="search" options={{ title: tr('search') }} />
         <Stack.Screen name="favorites" options={{ title: tr('favTitle') }} />
         <Stack.Screen name="settings" options={{ title: tr('settings') }} />

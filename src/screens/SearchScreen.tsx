@@ -27,7 +27,7 @@ export default function SearchScreen() {
           <View style={styles.hints}>
             {HINTS.map((h) => (
               <Pressable key={h} onPress={() => setQ(h)} style={[styles.hint, { borderColor: t.border, backgroundColor: t.card }]}>
-                <Text style={[devaNudge, { color: t.accent, fontFamily: fonts.deva, fontSize: 14, lineHeight: 20, includeFontPadding: false }]}>{h}</Text>
+                <Text style={[devaNudge, { color: t.accent, fontFamily: /[\u0900-\u097F]/.test(h) ? fonts.deva : fonts.latin, fontSize: 14, lineHeight: 20, includeFontPadding: false }]}>{h}</Text>
               </Pressable>
             ))}
           </View>

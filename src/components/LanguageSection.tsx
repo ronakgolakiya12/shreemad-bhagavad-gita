@@ -15,7 +15,7 @@ export function LanguageSection({ title, badge, text, kind, emptyNote, hero, cen
   const { t: tr, f } = useI18n();
   const scale = useAppStore((s) => s.fontScale);
   const [open, setOpen] = useState(false);
-  const family = kind === 'deva' ? fonts.deva : kind === 'guj' ? fonts.guj : undefined;
+  const family = kind === 'deva' ? fonts.deva : kind === 'guj' ? fonts.guj : fonts.latin;
   const size = (hero ? 22 : 16) * scale;
   const [main, ...rest] = text ? text.split('\n\n') : [];
   const fold = !hero && rest.length > 0;
@@ -33,7 +33,7 @@ export function LanguageSection({ title, badge, text, kind, emptyNote, hero, cen
 
       {main ? (
         <>
-          <Text selectable style={{ color: hero ? '#FFF8E9' : t.text, fontFamily: family, fontSize: size, lineHeight: line, textAlign: hero || center ? 'center' : 'left', fontWeight: !hero && kind === 'latin' ? '500' : undefined }}>{main}</Text>
+          <Text selectable style={{ color: hero ? '#FFF8E9' : t.text, fontFamily: family, fontSize: size, lineHeight: line, textAlign: hero || center ? 'center' : 'left', }}>{main}</Text>
           {fold && open && rest.map((p, i) => (
             <Text key={i} selectable style={{ color: t.sub, fontFamily: family, fontSize: size * 0.94, lineHeight: line, marginTop: 12 }}>{p}</Text>
           ))}

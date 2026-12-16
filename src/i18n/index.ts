@@ -9,7 +9,7 @@ export function useI18n() {
   const lang = useAppStore((s) => s.language);
   const t = (k: Key) => DICT[lang][k] ?? DICT.en[k];
   const n = (v: number | string) => String(v).replace(/\d/g, (d) => DIGITS[lang][+d]);
-  // Gujarati glyphs need the Gujarati font; Noto Serif Devanagari also covers Latin and Devanagari.
-  const f = lang === 'gu' ? { reg: fonts.guj, bold: fonts.gujBold } : { reg: fonts.deva, bold: fonts.devaBold };
+  // Per-language UI font: Outfit (clean sans) for English, Noto Sans Gujarati for Gujarati, Noto Serif Devanagari for Hindi.
+  const f = lang === 'gu' ? { reg: fonts.guj, bold: fonts.gujBold } : lang === 'en' ? { reg: fonts.latin, bold: fonts.latinBold } : { reg: fonts.deva, bold: fonts.devaBold };
   return { lang, t, n, f };
 }

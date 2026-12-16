@@ -7,12 +7,19 @@ import * as SplashScreen from 'expo-splash-screen';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Platform } from 'react-native';
 import { BackButton } from '../components/BackButton';
 import { HeaderTitle } from '../components/HeaderTitle';
 import { useI18n } from '../i18n';
 import { useTheme } from '../theme';
 
 SplashScreen.preventAutoHideAsync();
+
+if (Platform.OS === 'web' && typeof document !== 'undefined') {
+  const el = document.createElement('style');
+  el.textContent = '[tabindex]:focus,[role=button]:focus,input:focus{outline:none !important}';
+  document.head.appendChild(el);
+}
 
 export default function Layout() {
   const t = useTheme();

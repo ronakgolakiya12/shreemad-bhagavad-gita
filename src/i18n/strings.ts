@@ -22,7 +22,7 @@ const en: Dict = {
   about2: 'Shlokas and Hindi/English explanations: bhagavad-gita-dataset (MIT licence).',
   about3: 'Gujarati explanation: AI translation of the Hindi meaning.',
   about4: 'The splash artwork is AI-generated.',
-  version: 'Version',
+  version: 'Version', read: 'Read',
 };
 const hi: Dict = {
   appTitle: 'श्रीमद्‌भगवद्‌गीता',
@@ -40,7 +40,7 @@ const hi: Dict = {
   about2: 'श्लोक व हिन्दी/अंग्रेज़ी व्याख्या: bhagavad-gita-dataset (MIT licence)।',
   about3: 'गुजराती व्याख्या: हिन्दी अर्थ का AI अनुवाद।',
   about4: 'स्प्लैश चित्र AI द्वारा बनाया गया है।',
-  version: 'संस्करण',
+  version: 'संस्करण', read: 'पढ़ा हुआ',
 };
 const gu: Dict = {
   appTitle: 'શ્રીમદ્ ભગવદ્ ગીતા',
@@ -58,7 +58,7 @@ const gu: Dict = {
   about2: 'શ્લોક અને હિન્દી/અંગ્રેજી સમજૂતી: bhagavad-gita-dataset (MIT licence).',
   about3: 'ગુજરાતી સમજૂતી: હિન્દી અર્થનો AI અનુવાદ.',
   about4: 'સ્પ્લેશ ચિત્ર AI દ્વારા બનાવેલું છે.',
-  version: 'આવૃત્તિ',
+  version: 'આવૃત્તિ', read: 'વાંચેલું',
 };
 export const DICT: Record<Lang, Dict> = { en, hi, gu };
 export type Key = keyof typeof en;

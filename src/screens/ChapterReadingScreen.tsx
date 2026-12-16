@@ -36,8 +36,14 @@ export default function ChapterReadingScreen() {
         <FlatList key="s" data={ch.shlokas} keyExtractor={(s) => s.id} contentContainerStyle={{ padding: 16, paddingTop: 4 }}
           renderItem={({ item }) => <ShlokaCard shloka={item} onPress={() => open(item.shlokaNumber)} />} />
       ) : (
-        <FlatList key="l" data={ch.shlokas} numColumns={4} keyExtractor={(s) => s.id} contentContainerStyle={{ padding: 12, paddingTop: 4 }}
-          renderItem={({ item }) => <ShlokaTile n={item.shlokaNumber} onPress={() => open(item.shlokaNumber)} />} />
+        <>
+        <View style={styles.legend}>
+          <View style={styles.lg}><View style={{ width: 12, height: 12, borderRadius: 6, borderWidth: 1.5, borderColor: palette.gold }} /><Text style={{ color: t.sub, fontFamily: f.reg, fontSize: 12, lineHeight: 18 }}>{tr('read')}</Text></View>
+          <View style={styles.lg}><View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: t.accent }} /><Text style={{ color: t.sub, fontFamily: f.reg, fontSize: 12, lineHeight: 18 }}>{tr('favorites')}</Text></View>
+        </View>
+        <FlatList key="l" data={ch.shlokas} numColumns={5} keyExtractor={(s) => s.id} contentContainerStyle={{ padding: 12, paddingTop: 4 }}
+          renderItem={({ item }) => <ShlokaTile chapter={ch.chapterNumber} n={item.shlokaNumber} onPress={() => open(item.shlokaNumber)} />} />
+        </>
       )}
     </View>
   );
@@ -48,6 +54,8 @@ const styles = StyleSheet.create({
   mandala: { position: 'absolute', right: -50, top: -60 },
   medal: { width: 54, height: 54, borderRadius: 27, borderWidth: 2, borderColor: palette.gold, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,248,233,0.08)' },
   medalText: { color: palette.gold, fontSize: 24, lineHeight: 30, includeFontPadding: false },
-  name: { color: palette.cream, fontFamily: fonts.devaBold, fontSize: 22, lineHeight: 36 },
-  sub: { color: palette.gold, fontSize: 13, lineHeight: 22 },
+  name: { color: palette.cream, fontFamily: fonts.devaBold, fontSize: 24, lineHeight: 40 },
+  sub: { color: palette.cream, opacity: 0.85, fontSize: 14, lineHeight: 22 },
+  legend: { flexDirection: 'row', justifyContent: 'center', gap: 18, marginBottom: 6 },
+  lg: { flexDirection: 'row', alignItems: 'center', gap: 6 },
 });

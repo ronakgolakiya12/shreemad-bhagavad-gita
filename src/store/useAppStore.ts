@@ -15,6 +15,7 @@ type State = {
   toggleBookmark: (id: string) => void;
   addHistory: (r: Ref) => void;
   clearHistory: () => void;
+  clearBookmarks: () => void;
 };
 
 export const useAppStore = create<State>()(
@@ -34,7 +35,8 @@ export const useAppStore = create<State>()(
           lastRead: r,
           history: [r, ...s.history.filter((h) => h.chapter !== r.chapter || h.shloka !== r.shloka)].slice(0, 100),
         })),
-      clearHistory: () => set({ history: [] }),
+      clearHistory: () => set({ history: [], lastRead: null }),
+      clearBookmarks: () => set({ bookmarks: [] }),
     }),
     {
       name: 'gita-store',

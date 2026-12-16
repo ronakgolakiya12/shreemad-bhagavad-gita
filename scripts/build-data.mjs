@@ -7,6 +7,9 @@ const NAS = { 'ङ': 'कखगघ', 'ञ': 'चछजझ', 'ण': 'टठडढ
 const anu = (t) => t.replace(/([ङञणनम])्([क-धप-भ])/g, (m, n, c) => (NAS[n].includes(c) ? 'ं' + c : m));
 const toGu = (s) => [...s].map((c) => { const n = c.codePointAt(0); return n >= 0x0901 && n <= 0x097f && n !== 0x964 && n !== 0x965 ? String.fromCodePoint(n + 0x180) : c; }).join('');
 const clean = (s) => s.replace(/\s*\|\|?\s*/g, ' । ').trim();
+// Gujarati meaning: machine translation of the Hindi meaning, pending human review (scripts/gu/part-*.json).
+const GU = {};
+if (fs.existsSync('scripts/gu')) for (const f of fs.readdirSync('scripts/gu')) Object.assign(GU, JSON.parse(fs.readFileSync('scripts/gu/' + f, 'utf8')));
 const index = []; let total = 0;
 for (let n = 1; n <= 18; n++) {
   const p = String(n).padStart(2, '0');
@@ -17,7 +20,7 @@ for (let n = 1; n <= 18; n++) {
     sanskrit: anu(v.sanskrit.devanagari.trim()),
     gujaratiShloka: toGu(anu(v.sanskrit.devanagari.trim())),
     hindiExplanation: anu(`${v.hindi.translation.trim()}\n\n${v.hindi.explanation.trim()}`),
-    gujaratiExplanation: '', // no verified Gujarati source available yet
+    gujaratiExplanation: GU[`${n}-${v.verse_number}`] ?? '',
     englishExplanation: `${v.english.translation.trim()}\n\n${v.english.explanation.trim()}`,
   }));
   if (shlokas.length !== src.total_verses) throw new Error('count mismatch ch' + n);

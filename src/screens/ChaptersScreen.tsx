@@ -1,9 +1,12 @@
-import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Stack, useRouter } from 'expo-router';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ChapterCard } from '../components/ChapterCard';
+import { Mandala } from '../components/Mandala';
 import { useAppStore } from '../store/useAppStore';
-import { fonts, useTheme } from '../theme';
-import { chapters, dailyShloka, deva, getShloka } from '../utils/data';
+import { fonts, palette, useTheme } from '../theme';
+import { chapters, dailyShloka, deva, getShloka, getChapter } from '../utils/data';
 
 export default function ChaptersScreen() {
   const t = useTheme();
@@ -11,46 +14,45 @@ export default function ChaptersScreen() {
   const lastRead = useAppStore((s) => s.lastRead);
   const daily = dailyShloka();
   const open = (c: number, s: number) => router.push({ pathname: '/shloka/[chapter]/[shloka]', params: { chapter: c, shloka: s } });
+  const hdrBtn = (name: keyof typeof Ionicons.glyphMap, path: '/search' | '/favorites' | '/settings') => (
+    <Pressable key={path} onPress={() => router.push(path)} hitSlop={8} style={{ marginLeft: 16 }}><Ionicons name={name} size={22} color={t.text} /></Pressable>
+  );
 
-  const Banner = ({ label, c, s }: { label: string; c: number; s: number }) => (
-    <Pressable onPress={() => open(c, s)} style={[styles.banner, { backgroundColor: t.accent }]}>
-      <Text style={styles.bannerLabel}>{label}</Text>
-      <Text style={styles.bannerText}>अध्याय {deva(c)} · श्लोक {deva(s)}</Text>
+  const Card = ({ label, c, s, primary }: { label: string; c: number; s: number; primary?: boolean }) => (
+    <Pressable onPress={() => open(c, s)} style={[styles.mini, primary ? { backgroundColor: palette.saffron } : { backgroundColor: 'rgba(255,248,233,0.12)', borderColor: 'rgba(212,175,55,0.5)', borderWidth: 1 }]}>
+      <Text style={{ color: primary ? '#fff' : palette.gold, fontFamily: fonts.devaBold, fontSize: 13, lineHeight: 22 }}>{label}</Text>
+      <Text style={{ color: '#fff', fontFamily: fonts.deva, fontSize: 13, lineHeight: 22 }}>{deva(c)}.{deva(s)} · {getChapter(c)?.chapterNameSanskrit}</Text>
     </Pressable>
   );
 
   return (
-    <View style={[styles.root, { backgroundColor: t.bg }]}>
-      <View style={styles.tools}>
-        {[['खोजें', '/search'], ['प्रिय', '/favorites'], ['सेटिंग्स', '/settings']].map(([l, p]) => (
-          <Pressable key={p} onPress={() => router.push(p as '/search')} style={[styles.tool, { backgroundColor: t.card, borderColor: t.border }]}>
-            <Text style={{ color: t.text, fontFamily: fonts.deva, fontSize: 14, lineHeight: 26 }}>{l}</Text>
-          </Pressable>
-        ))}
-      </View>
+    <View style={{ flex: 1, backgroundColor: t.bg }}>
+      <Stack.Screen options={{ headerRight: () => <View style={{ flexDirection: 'row' }}>{hdrBtn('search', '/search')}{hdrBtn('bookmark', '/favorites')}{hdrBtn('settings-outline', '/settings')}</View> }} />
       <FlatList
         data={chapters}
         keyExtractor={(c) => String(c.chapterNumber)}
-        contentContainerStyle={{ padding: 16, paddingTop: 4 }}
+        contentContainerStyle={{ padding: 16, paddingTop: 12 }}
         ListHeaderComponent={
-          <View style={{ gap: 10, marginBottom: 14 }}>
-            {lastRead && getShloka(lastRead.chapter, lastRead.shloka) && <Banner label="पठन जारी रखें" c={lastRead.chapter} s={lastRead.shloka} />}
-            <Banner label="आज का श्लोक" c={daily.chapter} s={daily.shloka} />
-          </View>
+          <LinearGradient colors={['#172747', '#2a3f73']} style={styles.hero}>
+            <View style={styles.mandala}><Mandala size={220} opacity={0.22} /></View>
+            <Text style={styles.heroTitle}>॥ श्रीमद्भगवद्गीता ॥</Text>
+            <Text style={styles.heroSub}>अठारह अध्याय · सात सौ श्लोक</Text>
+            <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
+              {lastRead && getShloka(lastRead.chapter, lastRead.shloka) && <Card primary label="पठन जारी रखें" c={lastRead.chapter} s={lastRead.shloka} />}
+              <Card primary={!lastRead} label="आज का श्लोक" c={daily.chapter} s={daily.shloka} />
+            </View>
+          </LinearGradient>
         }
-        renderItem={({ item }) => (
-          <ChapterCard chapter={item} onPress={() => router.push({ pathname: '/chapter/[chapter]', params: { chapter: item.chapterNumber } })} />
-        )}
+        renderItem={({ item }) => <ChapterCard chapter={item} onPress={() => router.push({ pathname: '/chapter/[chapter]', params: { chapter: item.chapterNumber } })} />}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1 },
-  tools: { flexDirection: 'row', gap: 8, paddingHorizontal: 16, paddingVertical: 10 },
-  tool: { flex: 1, alignItems: 'center', borderRadius: 12, borderWidth: 1, paddingVertical: 4 },
-  banner: { borderRadius: 16, padding: 14 },
-  bannerLabel: { color: '#fff', fontFamily: fonts.devaBold, fontSize: 15, lineHeight: 26 },
-  bannerText: { color: '#fff', fontFamily: fonts.deva, fontSize: 14, lineHeight: 24 },
+  hero: { borderRadius: 24, padding: 20, marginBottom: 18, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(212,175,55,0.5)' },
+  mandala: { position: 'absolute', right: -60, top: -60 },
+  heroTitle: { color: palette.gold, fontFamily: fonts.devaBold, fontSize: 26, lineHeight: 44, textAlign: 'center' },
+  heroSub: { color: palette.cream, fontFamily: fonts.deva, fontSize: 14, lineHeight: 26, textAlign: 'center', opacity: 0.85 },
+  mini: { flex: 1, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 8 },
 });

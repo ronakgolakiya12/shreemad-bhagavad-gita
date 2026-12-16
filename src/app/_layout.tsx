@@ -18,7 +18,7 @@ export default function Layout() {
       <StatusBar style={t.dark ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerStyle: { backgroundColor: t.card }, headerTintColor: t.text, headerTitleStyle: { fontFamily: fonts.devaBold }, contentStyle: { backgroundColor: t.bg }, animation: 'slide_from_right' }}>
         <Stack.Screen name="index" options={{ headerShown: false, animation: 'fade' }} />
-        <Stack.Screen name="chapters" options={{ title: 'श्रीमद्भगवद्गीता', headerBackVisible: false, animation: 'fade' }} />
+        <Stack.Screen name="chapters" options={{ title: '', headerBackVisible: false, animation: 'fade' }} />
         <Stack.Screen name="search" options={{ title: 'खोजें' }} />
         <Stack.Screen name="favorites" options={{ title: 'प्रिय व इतिहास' }} />
         <Stack.Screen name="settings" options={{ title: 'सेटिंग्स' }} />

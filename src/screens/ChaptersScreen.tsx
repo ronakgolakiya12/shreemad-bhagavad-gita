@@ -27,7 +27,7 @@ export default function ChaptersScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
-      <Stack.Screen options={{ headerRight: () => <View style={{ flexDirection: 'row' }}>{hdrBtn('search', '/search')}{hdrBtn('bookmark', '/favorites')}{hdrBtn('settings-outline', '/settings')}</View> }} />
+      <Stack.Screen options={{ headerRight: () => <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 16 }}>{hdrBtn('search', '/search')}{hdrBtn('bookmark', '/favorites')}{hdrBtn('settings-outline', '/settings')}</View> }} />
       <FlatList
         data={chapters}
         keyExtractor={(c) => String(c.chapterNumber)}

@@ -14,7 +14,7 @@ export function ChapterCard({ chapter, onPress }: { chapter: ChapterMeta; onPres
       </View>
       <View style={{ flex: 1 }}>
         <Text style={[styles.name, { color: t.text, fontFamily: fonts.devaBold }]}>{chapter.chapterNameSanskrit}</Text>
-        <Text style={[styles.count, { color: t.sub, fontFamily: fonts.deva }]}>श्लोक: {deva(chapter.totalShlokas)}</Text>
+        <Text style={[styles.count, { color: t.sub, fontFamily: fonts.deva }]}>कुल श्लोक: {deva(chapter.totalShlokas)}</Text>
       </View>
     </Pressable>
   );

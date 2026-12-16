@@ -5,12 +5,15 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { ChapterTabSelector, type Tab } from '../components/ChapterTabSelector';
 import { Mandala } from '../components/Mandala';
 import { ShlokaCard, ShlokaTile } from '../components/ShlokaCard';
-import { fonts, palette, useTheme } from '../theme';
-import { deva, getChapter } from '../utils/data';
+import { useI18n } from '../i18n';
+import { devaNudge, fonts, palette } from '../theme';
+import { useTheme } from '../theme';
+import { getChapter } from '../utils/data';
 
 export default function ChapterReadingScreen() {
   const t = useTheme();
   const router = useRouter();
+  const { t: tr, n, f } = useI18n();
   const { chapter } = useLocalSearchParams<{ chapter: string }>();
   const ch = getChapter(Number(chapter));
   const [tab, setTab] = useState<Tab>('shloka');
@@ -19,13 +22,13 @@ export default function ChapterReadingScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
-      <Stack.Screen options={{ title: `अध्याय ${deva(ch.chapterNumber)}` }} />
+      <Stack.Screen options={{ title: `${tr('chapter')} ${n(ch.chapterNumber)}` }} />
       <LinearGradient colors={['#172747', '#2a3f73']} style={styles.hero}>
         <View style={styles.mandala}><Mandala size={190} opacity={0.22} /></View>
-        <View style={styles.medal}><Text style={styles.medalText}>{deva(ch.chapterNumber)}</Text></View>
+        <View style={styles.medal}><Text style={[styles.medalText, devaNudge, { fontFamily: f.bold }]}>{n(ch.chapterNumber)}</Text></View>
         <View style={{ flex: 1 }}>
           <Text style={styles.name}>{ch.chapterNameSanskrit}</Text>
-          <Text style={styles.sub}>अध्याय {deva(ch.chapterNumber)}  ·  कुल श्लोक {deva(ch.totalShlokas)}</Text>
+          <Text style={[styles.sub, { fontFamily: f.reg }]}>{tr('chapter')} {n(ch.chapterNumber)}  ·  {tr('totalShlokas')} {n(ch.totalShlokas)}</Text>
         </View>
       </LinearGradient>
       <ChapterTabSelector value={tab} onChange={setTab} />
@@ -44,7 +47,7 @@ const styles = StyleSheet.create({
   hero: { flexDirection: 'row', alignItems: 'center', gap: 14, marginHorizontal: 16, marginTop: 12, marginBottom: 14, padding: 16, borderRadius: 22, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(212,175,55,0.5)' },
   mandala: { position: 'absolute', right: -50, top: -60 },
   medal: { width: 54, height: 54, borderRadius: 27, borderWidth: 2, borderColor: palette.gold, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,248,233,0.08)' },
-  medalText: { color: palette.gold, fontFamily: fonts.devaBold, fontSize: 24, lineHeight: 40 },
+  medalText: { color: palette.gold, fontSize: 24, lineHeight: 30, includeFontPadding: false },
   name: { color: palette.cream, fontFamily: fonts.devaBold, fontSize: 22, lineHeight: 36 },
-  sub: { color: palette.gold, fontFamily: fonts.deva, fontSize: 13, lineHeight: 22 },
+  sub: { color: palette.gold, fontSize: 13, lineHeight: 22 },
 });

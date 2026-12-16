@@ -6,12 +6,14 @@ import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-nati
 import { LanguageSection } from '../components/LanguageSection';
 import { Mandala } from '../components/Mandala';
 import { useAppStore } from '../store/useAppStore';
-import { fonts, useTheme } from '../theme';
-import { adjacent, deva, getChapter, getShloka, key } from '../utils/data';
+import { useI18n } from '../i18n';
+import { devaNudge, useTheme } from '../theme';
+import { adjacent, getChapter, getShloka, key } from '../utils/data';
 
 export default function ShlokaDetailScreen() {
   const t = useTheme();
   const router = useRouter();
+  const { t: tr, n, f } = useI18n();
   const p = useLocalSearchParams<{ chapter: string; shloka: string }>();
   const ref = { chapter: Number(p.chapter), shloka: Number(p.shloka) };
   const s = getShloka(ref.chapter, ref.shloka);
@@ -24,7 +26,7 @@ export default function ShlokaDetailScreen() {
   const prev = adjacent(ref, -1), next = adjacent(ref, 1);
   const go = (r: typeof ref | null) => r && router.replace({ pathname: '/shloka/[chapter]/[shloka]', params: { chapter: r.chapter, shloka: r.shloka } });
   const saved = bookmarks.includes(key(ref));
-  const text = `श्रीमद्‌भगवद्‌गीता ${ref.chapter}.${ref.shloka}\n\n${s.sanskrit}\n\n${s.gujaratiShloka}`;
+  const text = `${tr('appTitle')} ${ref.chapter}.${ref.shloka}\n\n${s.sanskrit}\n\n${s.gujaratiShloka}`;
   const flash = (m: string) => { setNote(m); setTimeout(() => setNote(''), 1400); };
 
   const Icon = ({ name, onPress, color, disabled }: { name: keyof typeof Ionicons.glyphMap; onPress: () => void; color?: string; disabled?: boolean }) => (
@@ -38,21 +40,21 @@ export default function ShlokaDetailScreen() {
       <Stack.Screen options={{ title: getChapter(ref.chapter)!.chapterNameSanskrit }} />
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 110 }}>
         <View style={styles.progressRow}>
-          <Text style={{ color: t.sub, fontFamily: fonts.deva, fontSize: 13, lineHeight: 22 }}>अध्याय {deva(ref.chapter)}</Text>
-          <Text style={{ color: t.sub, fontFamily: fonts.deva, fontSize: 13, lineHeight: 22 }}>{deva(ref.shloka)} / {deva(getChapter(ref.chapter)!.totalShlokas)}</Text>
+          <Text style={{ color: t.sub, fontFamily: f.reg, fontSize: 13, lineHeight: 22 }}>{tr('chapter')} {n(ref.chapter)}</Text>
+          <Text style={{ color: t.sub, fontFamily: f.reg, fontSize: 13, lineHeight: 22 }}>{n(ref.shloka)} / {n(getChapter(ref.chapter)!.totalShlokas)}</Text>
         </View>
         <View style={[styles.track, { backgroundColor: t.border }]}>
           <View style={[styles.fill, { backgroundColor: t.accent, width: `${(ref.shloka / getChapter(ref.chapter)!.totalShlokas) * 100}%` }]} />
         </View>
         <View style={{ marginTop: 26 }}>
           <View style={styles.mandala}><Mandala size={200} opacity={0.18} /></View>
-          <LanguageSection hero title="संस्कृत श्लोक" text={s.sanskrit} kind="deva" />
-          <View style={[styles.medal, { backgroundColor: t.accent, borderColor: t.bg }]}><Text style={styles.medalText}>{deva(ref.shloka)}</Text></View>
+          <LanguageSection hero title={tr('sanskritShloka')} text={s.sanskrit} kind="deva" />
+          <View style={[styles.medal, { backgroundColor: t.accent, borderColor: t.bg }]}><Text style={[styles.medalText, devaNudge, { fontFamily: f.bold }]}>{n(ref.shloka)}</Text></View>
         </View>
-        <LanguageSection title="ગુજરાતી શ્લોક" badge="ગુ" text={s.gujaratiShloka} kind="guj" />
-        <LanguageSection title="हिन्दी व्याख्या" badge="हि" text={s.hindiExplanation} kind="deva" />
-        <LanguageSection title="ગુજરાતી સમજૂતી" badge="ગુ" text={s.gujaratiExplanation} kind="guj" moreLabel="વધુ વાંચો" emptyNote="ગુજરાતી સમજૂતી ટૂંક સમયમાં ઉપલબ્ધ થશે." />
-        <LanguageSection title="English Explanation" badge="En" text={s.englishExplanation} kind="latin" moreLabel="Read more" />
+        <LanguageSection title={tr('gujaratiShloka')} badge="ગુ" text={s.gujaratiShloka} kind="guj" center />
+        <LanguageSection title={tr('hindiExp')} badge="हि" text={s.hindiExplanation} kind="deva" />
+        <LanguageSection title={tr('gujaratiExp')} badge="ગુ" text={s.gujaratiExplanation} kind="guj" />
+        <LanguageSection title={tr('englishExp')} badge="En" text={s.englishExplanation} kind="latin" />
       </ScrollView>
 
       <View style={[styles.bar, { backgroundColor: t.card, borderColor: t.border }]}>
@@ -61,7 +63,7 @@ export default function ShlokaDetailScreen() {
         <Icon name="remove-circle-outline" onPress={() => setFontScale(fontScale - 0.1)} />
         <Icon name="add-circle-outline" onPress={() => setFontScale(fontScale + 0.1)} />
         <Icon name={saved ? 'bookmark' : 'bookmark-outline'} color={saved ? t.accent : t.text} onPress={() => toggleBookmark(key(ref))} />
-        <Icon name="copy-outline" onPress={async () => { await Clipboard.setStringAsync(text); flash('कॉपी हो गया'); }} />
+        <Icon name="copy-outline" onPress={async () => { await Clipboard.setStringAsync(text); flash(tr('copied')); }} />
         <Icon name="share-social-outline" onPress={() => Share.share({ message: text })} />
         <Icon name="chevron-forward-circle" onPress={() => go(next)} disabled={!next} color={t.accent} />
       </View>
@@ -74,7 +76,7 @@ const styles = StyleSheet.create({
   track: { height: 4, borderRadius: 2, overflow: 'hidden' },
   fill: { height: 4, borderRadius: 2 },
   medal: { position: 'absolute', top: -20, alignSelf: 'center', width: 40, height: 40, borderRadius: 20, borderWidth: 4, alignItems: 'center', justifyContent: 'center', zIndex: 2 },
-  medalText: { color: '#fff', fontFamily: fonts.devaBold, fontSize: 16, lineHeight: 28 },
+  medalText: { color: '#fff', fontSize: 16, lineHeight: 22, includeFontPadding: false },
   mandala: { position: 'absolute', right: -50, top: -40, zIndex: 1 },
   icon: { padding: 6 },
   bar: { position: 'absolute', bottom: 14, left: 14, right: 14, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 8, borderRadius: 28, borderWidth: 1, elevation: 8, shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },

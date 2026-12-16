@@ -3,6 +3,7 @@
 100% offline React Native (Expo + TypeScript + Expo Router + Zustand) app: 18 chapters, 700 shlokas, bundled locally. No API, no login.
 
 - Chapters (Sanskrit) → chapter screen with **श्लोक / श्लोक सूची** tabs on one screen → shloka detail (Sanskrit, Gujarati script, Hindi, Gujarati, English)
+- App language: English (default), हिन्दी, ગુજરાતી (Settings → Language)
 - Bookmarks, reading history, continue reading, daily shloka, search (`2.47` or Sanskrit text), font size, light/dark, share/copy, 
 
 ## Run

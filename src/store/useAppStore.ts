@@ -1,11 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import type { Lang } from '../i18n/strings';
 import type { Ref, ThemeMode } from '../types';
 
 type State = {
   hydrated: boolean;
   themeMode: ThemeMode;
+  language: Lang;
+  setLanguage: (l: Lang) => void;
   fontScale: number;
   bookmarks: string[]; // "chapter-shloka"
   history: Ref[];
@@ -23,6 +26,8 @@ export const useAppStore = create<State>()(
     (set) => ({
       hydrated: false,
       themeMode: 'system',
+      language: 'en',
+      setLanguage: (language) => set({ language }),
       fontScale: 1,
       bookmarks: [],
       history: [],
@@ -41,7 +46,7 @@ export const useAppStore = create<State>()(
     {
       name: 'gita-store',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ themeMode, fontScale, bookmarks, history, lastRead }) => ({ themeMode, fontScale, bookmarks, history, lastRead }),
+      partialize: ({ language, themeMode, fontScale, bookmarks, history, lastRead }) => ({ themeMode, fontScale, bookmarks, history, lastRead }),
       onRehydrateStorage: () => () => useAppStore.setState({ hydrated: true }),
     },
   ),

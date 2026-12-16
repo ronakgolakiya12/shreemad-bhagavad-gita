@@ -37,7 +37,7 @@ export default function SplashScreen() {
   return (
     <Animated.View style={[styles.root, { opacity: fade }]}>
       <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ scale: zoom.interpolate({ inputRange: [0, 1], outputRange: [1, 1.1] }) }] }]}>
-        <Image source={require('../assets/images/krishna-arjuna-splash.png')} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="center" />
+        <Image source={require('../assets/images/krishna-arjuna-splash.png')} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="left center" />
       </Animated.View>
       <LinearGradient colors={['rgba(14,24,48,0.35)', 'rgba(14,24,48,0)', 'rgba(14,24,48,0.55)', 'rgba(14,24,48,0.95)']} locations={[0, 0.35, 0.65, 1]} style={StyleSheet.absoluteFill} />
 

@@ -1,4 +1,4 @@
-import { useColorScheme } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 import { useAppStore } from '../store/useAppStore';
 
 export const palette = { saffron: '#E89B32', navy: '#172747', cream: '#FFF8E9', gold: '#D4AF37', white: '#FFFFFF' };
@@ -14,3 +14,6 @@ export function useTheme(): Theme {
   const sys = useColorScheme();
   return (mode === 'system' ? sys : mode) === 'dark' ? dark : light;
 }
+
+/** Devanagari digits sit high in their line box on web; nudge them down to optically centre inside badges. */
+export const devaNudge = Platform.OS === 'web' ? { marginTop: 5 } : { marginTop: 1 };

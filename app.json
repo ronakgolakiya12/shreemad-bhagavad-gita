@@ -1,25 +1,27 @@
 {
   "expo": {
-    "name": "app",
-    "slug": "app",
+    "name": "श्रीमद्भगवद्गीता",
+    "slug": "shreemad-bhagvatgeeta",
     "version": "1.0.0",
+    "scheme": "gita",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
+    "userInterfaceStyle": "automatic",
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "backgroundColor": "#172747", "resizeMode": "contain" }]
+    ],
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.shreemad.bhagvatgeeta" },
     "android": {
+      "package": "com.shreemad.bhagvatgeeta",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#172747",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
+      }
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "web": { "favicon": "./assets/favicon.png" }
   }
 }

@@ -1,0 +1,46 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import type { Ref, ThemeMode } from '../types';
+
+type State = {
+  hydrated: boolean;
+  themeMode: ThemeMode;
+  fontScale: number;
+  bookmarks: string[]; // "chapter-shloka"
+  history: Ref[];
+  lastRead: Ref | null;
+  setThemeMode: (m: ThemeMode) => void;
+  setFontScale: (n: number) => void;
+  toggleBookmark: (id: string) => void;
+  addHistory: (r: Ref) => void;
+  clearHistory: () => void;
+};
+
+export const useAppStore = create<State>()(
+  persist(
+    (set) => ({
+      hydrated: false,
+      themeMode: 'system',
+      fontScale: 1,
+      bookmarks: [],
+      history: [],
+      lastRead: null,
+      setThemeMode: (themeMode) => set({ themeMode }),
+      setFontScale: (n) => set({ fontScale: Math.min(1.6, Math.max(0.8, Math.round(n * 10) / 10)) }),
+      toggleBookmark: (id) => set((s) => ({ bookmarks: s.bookmarks.includes(id) ? s.bookmarks.filter((b) => b !== id) : [id, ...s.bookmarks] })),
+      addHistory: (r) =>
+        set((s) => ({
+          lastRead: r,
+          history: [r, ...s.history.filter((h) => h.chapter !== r.chapter || h.shloka !== r.shloka)].slice(0, 100),
+        })),
+      clearHistory: () => set({ history: [] }),
+    }),
+    {
+      name: 'gita-store',
+      storage: createJSONStorage(() => AsyncStorage),
+      partialize: ({ themeMode, fontScale, bookmarks, history, lastRead }) => ({ themeMode, fontScale, bookmarks, history, lastRead }),
+      onRehydrateStorage: () => () => useAppStore.setState({ hydrated: true }),
+    },
+  ),
+);

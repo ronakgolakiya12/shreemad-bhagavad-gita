@@ -37,17 +37,22 @@ export default function ShlokaDetailScreen() {
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Stack.Screen options={{ title: getChapter(ref.chapter)!.chapterNameSanskrit }} />
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 110 }}>
-        <View style={styles.chip}>
-          <Text style={{ color: t.accent, fontFamily: fonts.devaBold, fontSize: 14, lineHeight: 26 }}>अध्याय {deva(ref.chapter)}  ·  श्लोक {deva(ref.shloka)}</Text>
+        <View style={styles.progressRow}>
+          <Text style={{ color: t.sub, fontFamily: fonts.deva, fontSize: 13, lineHeight: 22 }}>अध्याय {deva(ref.chapter)}</Text>
+          <Text style={{ color: t.sub, fontFamily: fonts.deva, fontSize: 13, lineHeight: 22 }}>{deva(ref.shloka)} / {deva(getChapter(ref.chapter)!.totalShlokas)}</Text>
         </View>
-        <View>
+        <View style={[styles.track, { backgroundColor: t.border }]}>
+          <View style={[styles.fill, { backgroundColor: t.accent, width: `${(ref.shloka / getChapter(ref.chapter)!.totalShlokas) * 100}%` }]} />
+        </View>
+        <View style={{ marginTop: 26 }}>
           <View style={styles.mandala}><Mandala size={200} opacity={0.18} /></View>
           <LanguageSection hero title="संस्कृत श्लोक" text={s.sanskrit} kind="deva" />
+          <View style={[styles.medal, { backgroundColor: t.accent, borderColor: t.bg }]}><Text style={styles.medalText}>{deva(ref.shloka)}</Text></View>
         </View>
-        <LanguageSection title="ગુજરાતી શ્લોક" text={s.gujaratiShloka} kind="guj" />
-        <LanguageSection title="हिन्दी व्याख्या" text={s.hindiExplanation} kind="deva" />
-        <LanguageSection title="ગુજરાતી સમજૂતી" text={s.gujaratiExplanation} kind="guj" emptyNote="ગુજરાતી સમજૂતી ટૂંક સમયમાં ઉપલબ્ધ થશે." />
-        <LanguageSection title="English Explanation" text={s.englishExplanation} kind="latin" />
+        <LanguageSection title="ગુજરાતી શ્લોક" badge="ગુ" text={s.gujaratiShloka} kind="guj" />
+        <LanguageSection title="हिन्दी व्याख्या" badge="हि" text={s.hindiExplanation} kind="deva" />
+        <LanguageSection title="ગુજરાતી સમજૂતી" badge="ગુ" text={s.gujaratiExplanation} kind="guj" moreLabel="વધુ વાંચો" emptyNote="ગુજરાતી સમજૂતી ટૂંક સમયમાં ઉપલબ્ધ થશે." />
+        <LanguageSection title="English Explanation" badge="En" text={s.englishExplanation} kind="latin" moreLabel="Read more" />
       </ScrollView>
 
       <View style={[styles.bar, { backgroundColor: t.card, borderColor: t.border }]}>
@@ -65,7 +70,11 @@ export default function ShlokaDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  chip: { alignSelf: 'center', paddingHorizontal: 16, paddingVertical: 2, borderRadius: 20, backgroundColor: 'rgba(232,155,50,0.14)', marginBottom: 12 },
+  progressRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6, paddingHorizontal: 4 },
+  track: { height: 4, borderRadius: 2, overflow: 'hidden' },
+  fill: { height: 4, borderRadius: 2 },
+  medal: { position: 'absolute', top: -20, alignSelf: 'center', width: 40, height: 40, borderRadius: 20, borderWidth: 4, alignItems: 'center', justifyContent: 'center', zIndex: 2 },
+  medalText: { color: '#fff', fontFamily: fonts.devaBold, fontSize: 16, lineHeight: 28 },
   mandala: { position: 'absolute', right: -50, top: -40, zIndex: 1 },
   icon: { padding: 6 },
   bar: { position: 'absolute', bottom: 14, left: 14, right: 14, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 8, borderRadius: 28, borderWidth: 1, elevation: 8, shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },

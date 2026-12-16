@@ -15,7 +15,7 @@ export default function ChaptersScreen() {
   const daily = dailyShloka();
   const open = (c: number, s: number) => router.push({ pathname: '/shloka/[chapter]/[shloka]', params: { chapter: c, shloka: s } });
   const hdrBtn = (name: keyof typeof Ionicons.glyphMap, path: '/search' | '/favorites' | '/settings') => (
-    <Pressable key={path} onPress={() => router.push(path)} hitSlop={8} style={{ marginLeft: 16 }}><Ionicons name={name} size={22} color={t.text} /></Pressable>
+    <Pressable key={path} onPress={() => router.push(path)} style={({ pressed }) => [styles.hbtn, { backgroundColor: t.dark ? 'rgba(255,255,255,0.08)' : 'rgba(23,39,71,0.07)', opacity: pressed ? 0.6 : 1 }]}><Ionicons name={name} size={20} color={t.text} /></Pressable>
   );
 
   const Card = ({ label, c, s, primary }: { label: string; c: number; s: number; primary?: boolean }) => (
@@ -27,7 +27,7 @@ export default function ChaptersScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
-      <Stack.Screen options={{ headerRight: () => <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 16 }}>{hdrBtn('search', '/search')}{hdrBtn('bookmark', '/favorites')}{hdrBtn('settings-outline', '/settings')}</View> }} />
+      <Stack.Screen options={{ headerRight: () => <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingRight: 14 }}>{hdrBtn('search', '/search')}{hdrBtn('bookmark', '/favorites')}{hdrBtn('settings-outline', '/settings')}</View> }} />
       <FlatList
         data={chapters}
         keyExtractor={(c) => String(c.chapterNumber)}
@@ -36,8 +36,7 @@ export default function ChaptersScreen() {
           <LinearGradient colors={['#172747', '#2a3f73']} style={styles.hero}>
             <View style={styles.mandala}><Mandala size={220} opacity={0.22} /></View>
             <Text style={styles.heroTitle}>॥ श्रीमद्‌भगवद्‌गीता ॥</Text>
-            <Text style={styles.heroSub}>अठारह अध्याय · सात सौ श्लोक</Text>
-            <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
+            <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
               {lastRead && getShloka(lastRead.chapter, lastRead.shloka) && <Card primary label="पठन जारी रखें" c={lastRead.chapter} s={lastRead.shloka} />}
               <Card primary={!lastRead} label="आज का श्लोक" c={daily.chapter} s={daily.shloka} />
             </View>
@@ -50,9 +49,9 @@ export default function ChaptersScreen() {
 }
 
 const styles = StyleSheet.create({
+  hbtn: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
   hero: { borderRadius: 24, padding: 20, marginBottom: 18, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(212,175,55,0.5)' },
   mandala: { position: 'absolute', right: -60, top: -60 },
   heroTitle: { color: palette.gold, fontFamily: fonts.devaBold, fontSize: 26, lineHeight: 44, textAlign: 'center' },
-  heroSub: { color: palette.cream, fontFamily: fonts.deva, fontSize: 14, lineHeight: 26, textAlign: 'center', opacity: 0.85 },
   mini: { flex: 1, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 8 },
 });

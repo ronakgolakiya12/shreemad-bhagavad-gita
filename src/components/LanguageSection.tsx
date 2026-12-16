@@ -16,7 +16,7 @@ export function LanguageSection({ title, badge, text, kind, emptyNote, hero, cen
   const scale = useAppStore((s) => s.fontScale);
   const [open, setOpen] = useState(false);
   const family = kind === 'deva' ? fonts.deva : kind === 'guj' ? fonts.guj : fonts.latin;
-  const size = (hero ? 22 : 16) * scale;
+  const size = (hero ? 22 : center ? 18 : 16) * scale;
   const [main, ...rest] = text ? text.split('\n\n') : [];
   const fold = !hero && rest.length > 0;
   const line = size * (hero ? 1.8 : kind === 'latin' ? 1.55 : 1.85);

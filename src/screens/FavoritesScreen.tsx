@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, Text, View } from 'react-native';
@@ -28,7 +29,15 @@ export default function FavoritesScreen() {
         data={data}
         keyExtractor={(r) => `${r.chapter}-${r.shloka}`}
         contentContainerStyle={{ padding: 16, paddingTop: 4 }}
-        ListEmptyComponent={<Text style={{ color: t.sub, fontFamily: f.reg, textAlign: 'center', marginTop: 40 }}>{tr('empty')}</Text>}
+        ListEmptyComponent={
+          <View style={{ alignItems: 'center', marginTop: 70, paddingHorizontal: 30 }}>
+            <View style={{ width: 88, height: 88, borderRadius: 44, backgroundColor: 'rgba(232,155,50,0.14)', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+              <Ionicons name={tab === 'shloka' ? 'bookmark-outline' : 'time-outline'} size={38} color={t.accent} />
+            </View>
+            <Text style={{ color: t.text, fontFamily: f.bold, fontSize: 18, lineHeight: 28, textAlign: 'center' }}>{tr(tab === 'shloka' ? 'noFavs' : 'noHist')}</Text>
+            <Text style={{ color: t.sub, fontFamily: f.reg, fontSize: 14, lineHeight: 22, textAlign: 'center', marginTop: 6 }}>{tr(tab === 'shloka' ? 'noFavsHint' : 'noHistHint')}</Text>
+          </View>
+        }
         renderItem={({ item }) => {
           const s = getShloka(item.chapter, item.shloka);
           if (!s) return null;

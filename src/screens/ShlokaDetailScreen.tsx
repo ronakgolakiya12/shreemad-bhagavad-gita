@@ -58,11 +58,11 @@ export default function ShlokaDetailScreen() {
       </ScrollView>
 
       <View style={[styles.bar, { backgroundColor: t.card, borderColor: t.border }]}>
-        {!!note && <Text style={[styles.toast, { backgroundColor: t.text, color: t.bg }]}>{note}</Text>}
+        {!!note && <View pointerEvents="none" style={styles.toastWrap}><Text style={[styles.toast, { backgroundColor: t.text, color: t.bg, fontFamily: f.reg }]}>{note}</Text></View>}
         <Icon name="chevron-back-circle" onPress={() => go(prev)} disabled={!prev} color={t.accent} />
         <Icon name="remove-circle-outline" onPress={() => setFontScale(fontScale - 0.1)} />
         <Icon name="add-circle-outline" onPress={() => setFontScale(fontScale + 0.1)} />
-        <Icon name={saved ? 'bookmark' : 'bookmark-outline'} color={saved ? t.accent : t.text} onPress={() => toggleBookmark(key(ref))} />
+        <Icon name={saved ? 'bookmark' : 'bookmark-outline'} color={saved ? t.accent : t.text} onPress={() => { toggleBookmark(key(ref)); flash(tr(saved ? 'unsaved' : 'saved')); }} />
         <Icon name="copy-outline" onPress={async () => { await Clipboard.setStringAsync(text); flash(tr('copied')); }} />
         <Icon name="share-social-outline" onPress={() => Share.share({ message: text })} />
         <Icon name="chevron-forward-circle" onPress={() => go(next)} disabled={!next} color={t.accent} />
@@ -80,5 +80,6 @@ const styles = StyleSheet.create({
   mandala: { position: 'absolute', right: -50, top: -40, zIndex: 1 },
   icon: { padding: 6 },
   bar: { position: 'absolute', bottom: 14, left: 14, right: 14, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 8, borderRadius: 28, borderWidth: 1, elevation: 8, shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
-  toast: { position: 'absolute', top: -40, alignSelf: 'center', left: '35%', paddingHorizontal: 14, paddingVertical: 6, borderRadius: 14, overflow: 'hidden', fontSize: 13 },
+  toastWrap: { position: 'absolute', top: -46, left: 0, right: 0, alignItems: 'center' },
+  toast: { paddingHorizontal: 16, paddingVertical: 7, borderRadius: 16, overflow: 'hidden', fontSize: 13, lineHeight: 20 },
 });

@@ -25,9 +25,9 @@ export function LanguageSection({ title, badge, text, kind, emptyNote, hero, cen
     <View style={[styles.box, hero && { paddingTop: 34 }, hero ? { backgroundColor: '#172747', borderColor: t.gold, borderWidth: 1.5 } : { backgroundColor: t.card, borderColor: t.border, borderWidth: 1 }]}>
       <View style={[styles.head, hero && { justifyContent: 'center' }]}>
         {!hero && !!badge && (
-          <View style={[styles.badge, { backgroundColor: t.accent }]}><Text style={[styles.badgeText, { fontFamily: badge === 'ગુ' ? fonts.gujBold : badge === 'हि' ? fonts.devaBold : undefined, marginTop: badge === 'ગુ' ? 0 : devaNudge.marginTop - 3 }]}>{badge}</Text></View>
+          <View style={[styles.badge, { backgroundColor: t.accent }]}><Text style={[styles.badgeText, { fontFamily: badge === 'ગુ' ? fonts.gu2Bold : badge === 'हि' ? fonts.hiBold : fonts.latinBold }]}>{badge}</Text></View>
         )}
-        <Text style={{ color: hero ? t.gold : t.text, fontFamily: f.bold, fontSize: 15, lineHeight: 22, includeFontPadding: false, marginTop: devaNudge.marginTop - 3 }}>{title}</Text>
+        <Text style={{ color: hero ? t.gold : t.text, fontFamily: f.bold, fontSize: 15, lineHeight: 22, includeFontPadding: false }}>{title}</Text>
       </View>
       {hero && <View style={[styles.rule, { backgroundColor: t.gold }]} />}
 

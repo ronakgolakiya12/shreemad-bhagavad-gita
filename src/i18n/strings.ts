@@ -20,7 +20,7 @@ const en: Dict = {
   about: 'About the app', offline: 'Fully offline · no internet needed',
   about1: '18 chapters · 700 shlokas are stored inside the app.',
   about2: 'Shlokas and Hindi/English explanations: bhagavad-gita-dataset (MIT licence).',
-  about3: 'Gujarati explanation: AI translation of the Hindi meaning, pending review.',
+  about3: 'Gujarati explanation: AI translation of the Hindi meaning.',
   about4: 'The splash artwork is AI-generated.',
   version: 'Version',
 };
@@ -38,7 +38,7 @@ const hi: Dict = {
   about: 'ऐप के बारे में', offline: 'पूरी तरह ऑफ़लाइन · इंटरनेट की ज़रूरत नहीं',
   about1: '१८ अध्याय · ७०० श्लोक ऐप में ही सहेजे हैं।',
   about2: 'श्लोक व हिन्दी/अंग्रेज़ी व्याख्या: bhagavad-gita-dataset (MIT licence)।',
-  about3: 'गुजराती व्याख्या: हिन्दी अर्थ का AI अनुवाद, समीक्षा बाकी।',
+  about3: 'गुजराती व्याख्या: हिन्दी अर्थ का AI अनुवाद।',
   about4: 'स्प्लैश चित्र AI द्वारा बनाया गया है।',
   version: 'संस्करण',
 };
@@ -56,7 +56,7 @@ const gu: Dict = {
   about: 'એપ વિશે', offline: 'સંપૂર્ણ ઑફલાઇન · ઇન્ટરનેટની જરૂર નથી',
   about1: '૧૮ અધ્યાય · ૭૦૦ શ્લોક એપમાં જ સચવાયેલા છે.',
   about2: 'શ્લોક અને હિન્દી/અંગ્રેજી સમજૂતી: bhagavad-gita-dataset (MIT licence).',
-  about3: 'ગુજરાતી સમજૂતી: હિન્દી અર્થનો AI અનુવાદ, સમીક્ષા બાકી.',
+  about3: 'ગુજરાતી સમજૂતી: હિન્દી અર્થનો AI અનુવાદ.',
   about4: 'સ્પ્લેશ ચિત્ર AI દ્વારા બનાવેલું છે.',
   version: 'આવૃત્તિ',
 };

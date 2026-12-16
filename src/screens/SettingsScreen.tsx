@@ -54,7 +54,7 @@ export default function SettingsScreen() {
             const on = language === l.key;
             return (
               <Pressable key={l.key} onPress={() => setLanguage(l.key)} style={[styles.segItem, on && { backgroundColor: t.accent }]}>
-                <Text style={{ color: on ? '#fff' : t.sub, fontFamily: l.key === 'gu' ? fonts.gujBold : l.key === 'en' ? fonts.latinBold : fonts.devaBold, fontSize: 15, lineHeight: 22, includeFontPadding: false }}>{l.native}</Text>
+                <Text style={{ color: on ? '#fff' : t.sub, fontFamily: l.key === 'gu' ? fonts.gu2Bold : l.key === 'en' ? fonts.latinBold : fonts.hiBold, fontSize: 15, lineHeight: 22, includeFontPadding: false }}>{l.native}</Text>
               </Pressable>
             );
           })}

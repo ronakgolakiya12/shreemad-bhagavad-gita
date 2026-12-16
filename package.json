@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/hind-vadodara": "^0.4.1",
+    "@expo-google-fonts/mukta": "^0.4.1",
     "@expo-google-fonts/noto-sans-gujarati": "^0.4.2",
     "@expo-google-fonts/noto-serif-devanagari": "^0.4.1",
     "@expo-google-fonts/outfit": "^0.4.3",

@@ -7,7 +7,7 @@ const light = { bg: palette.cream, card: palette.white, text: palette.navy, sub:
 const dark = { bg: '#0e1830', card: palette.navy, text: palette.cream, sub: '#a9b3cc', accent: palette.saffron, gold: palette.gold, border: '#2b3d68', shadow: '#000', dark: true };
 export type Theme = typeof light;
 
-export const fonts = { deva: 'NotoSerifDevanagari_400Regular', devaBold: 'NotoSerifDevanagari_700Bold', guj: 'NotoSansGujarati_400Regular', gujBold: 'NotoSansGujarati_700Bold', latin: 'Outfit_400Regular', latinMed: 'Outfit_500Medium', latinBold: 'Outfit_600SemiBold' };
+export const fonts = { deva: 'NotoSerifDevanagari_400Regular', devaBold: 'NotoSerifDevanagari_700Bold', guj: 'NotoSansGujarati_400Regular', gujBold: 'NotoSansGujarati_700Bold', latin: 'Outfit_400Regular', latinMed: 'Outfit_500Medium', latinBold: 'Outfit_600SemiBold', hi: 'Mukta_400Regular', hiBold: 'Mukta_600SemiBold', gu2: 'HindVadodara_400Regular', gu2Bold: 'HindVadodara_600SemiBold' };
 
 export function useTheme(): Theme {
   const mode = useAppStore((s) => s.themeMode);
@@ -16,4 +16,4 @@ export function useTheme(): Theme {
 }
 
 /** Devanagari digits sit high in their line box on web; nudge them down to optically centre inside badges. */
-export const devaNudge = Platform.OS === 'web' ? { marginTop: 5 } : { marginTop: 1 };
+export const devaNudge = { marginTop: 0 };

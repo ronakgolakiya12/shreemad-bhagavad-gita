@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -16,6 +17,7 @@ const MODES: { key: ThemeMode; icon: keyof typeof Ionicons.glyphMap }[] = [
 
 export default function SettingsScreen() {
   const t = useTheme();
+  const insets = useSafeAreaInsets();
   const { t: tr, n, f } = useI18n();
   const { themeMode, setThemeMode, fontScale, setFontScale, bookmarks, history, clearHistory, clearBookmarks, language, setLanguage } = useAppStore();
   const [confirm, setConfirm] = useState<'h' | 'b' | null>(null);
@@ -47,7 +49,7 @@ export default function SettingsScreen() {
   };
 
   return (
-    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.body}>
+    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={[styles.body, { paddingBottom: 40 + insets.bottom }]}>
       <Card title={tr('language')} icon="language-outline">
         <View style={[styles.seg, { backgroundColor: soft, height: 52 }]}>
           {LANGS.map((l) => {

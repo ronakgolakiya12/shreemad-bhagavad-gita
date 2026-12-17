@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -10,6 +11,7 @@ const HINTS = ['2.47', '18.66', 'कर्मण्येवाधिकार�
 
 export default function SearchScreen() {
   const t = useTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { t: tr, n, f } = useI18n();
   const [q, setQ] = useState('');
@@ -36,7 +38,7 @@ export default function SearchScreen() {
       <FlatList
         data={results}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingTop: 14 }}
+        contentContainerStyle={{ paddingTop: 14, paddingBottom: insets.bottom }}
         keyExtractor={(r) => `${r.chapter}-${r.shloka}`}
         ListEmptyComponent={q ? <Text style={{ color: t.sub, textAlign: 'center', fontFamily: f.reg, marginTop: 24 }}>{tr('noResults')}</Text> : undefined}
         renderItem={({ item }) => (

@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -12,6 +13,7 @@ import { getChapter } from '../utils/data';
 
 export default function ChapterReadingScreen() {
   const t = useTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { t: tr, n, f } = useI18n();
   const { chapter } = useLocalSearchParams<{ chapter: string }>();
@@ -33,7 +35,7 @@ export default function ChapterReadingScreen() {
       </LinearGradient>
       <ChapterTabSelector value={tab} onChange={setTab} />
       {tab === 'shloka' ? (
-        <FlatList key="s" data={ch.shlokas} keyExtractor={(s) => s.id} contentContainerStyle={{ padding: 16, paddingTop: 4 }}
+        <FlatList key="s" data={ch.shlokas} keyExtractor={(s) => s.id} contentContainerStyle={{ padding: 16, paddingTop: 4, paddingBottom: 16 + insets.bottom }}
           renderItem={({ item }) => <ShlokaCard shloka={item} onPress={() => open(item.shlokaNumber)} />} />
       ) : (
         <>
@@ -41,7 +43,7 @@ export default function ChapterReadingScreen() {
           <View style={styles.lg}><View style={{ width: 12, height: 12, borderRadius: 6, borderWidth: 1.5, borderColor: palette.gold }} /><Text style={{ color: t.sub, fontFamily: f.reg, fontSize: 12, lineHeight: 18 }}>{tr('read')}</Text></View>
           <View style={styles.lg}><View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: t.accent }} /><Text style={{ color: t.sub, fontFamily: f.reg, fontSize: 12, lineHeight: 18 }}>{tr('favorites')}</Text></View>
         </View>
-        <FlatList key="l" data={ch.shlokas} numColumns={5} keyExtractor={(s) => s.id} contentContainerStyle={{ padding: 12, paddingTop: 4 }}
+        <FlatList key="l" data={ch.shlokas} numColumns={5} keyExtractor={(s) => s.id} contentContainerStyle={{ padding: 12, paddingTop: 4, paddingBottom: 12 + insets.bottom }}
           renderItem={({ item }) => <ShlokaTile chapter={ch.chapterNumber} n={item.shlokaNumber} onPress={() => open(item.shlokaNumber)} />} />
         </>
       )}

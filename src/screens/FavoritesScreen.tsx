@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -11,6 +12,7 @@ import { getShloka, parseKey } from '../utils/data';
 
 export default function FavoritesScreen() {
   const t = useTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { t: tr, n, f } = useI18n();
   const { bookmarks, history, clearHistory } = useAppStore();
@@ -28,7 +30,7 @@ export default function FavoritesScreen() {
       <FlatList
         data={data}
         keyExtractor={(r) => `${r.chapter}-${r.shloka}`}
-        contentContainerStyle={{ padding: 16, paddingTop: 4 }}
+        contentContainerStyle={{ padding: 16, paddingTop: 4, paddingBottom: 16 + insets.bottom }}
         ListEmptyComponent={
           <View style={{ alignItems: 'center', marginTop: 70, paddingHorizontal: 30 }}>
             <View style={{ width: 88, height: 88, borderRadius: 44, backgroundColor: 'rgba(232,155,50,0.14)', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>

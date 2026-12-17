@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Stack, useRouter } from 'expo-router';
@@ -11,6 +12,7 @@ import { chapters, dailyShloka, getChapter, getShloka } from '../utils/data';
 
 export default function ChaptersScreen() {
   const t = useTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { t: tr, n, f } = useI18n();
   const lastRead = useAppStore((s) => s.lastRead);
@@ -38,7 +40,7 @@ export default function ChaptersScreen() {
       <FlatList
         data={chapters}
         keyExtractor={(c) => String(c.chapterNumber)}
-        contentContainerStyle={{ padding: 16, paddingTop: 12 }}
+        contentContainerStyle={{ padding: 16, paddingTop: 12, paddingBottom: 16 + insets.bottom }}
         ListHeaderComponent={
           <LinearGradient colors={['#172747', '#2a3f73']} style={styles.hero}>
             <View style={styles.mandala}><Mandala size={220} opacity={0.22} /></View>

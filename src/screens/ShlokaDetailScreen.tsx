@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
@@ -12,6 +13,7 @@ import { adjacent, getChapter, getShloka, key } from '../utils/data';
 
 export default function ShlokaDetailScreen() {
   const t = useTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { t: tr, n, f } = useI18n();
   const p = useLocalSearchParams<{ chapter: string; shloka: string }>();
@@ -49,7 +51,7 @@ export default function ShlokaDetailScreen() {
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Stack.Screen options={{ title: getChapter(ref.chapter)!.chapterNameSanskrit }} />
       <View style={{ flex: 1 }} {...pan.panHandlers}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 110 }}>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 110 + insets.bottom }}>
         <View style={styles.progressRow}>
           <Text style={{ color: t.sub, fontFamily: f.reg, fontSize: 13, lineHeight: 22 }}>{tr('chapter')} {n(ref.chapter)}</Text>
           <Text style={{ color: t.sub, fontFamily: f.reg, fontSize: 13, lineHeight: 22 }}>{n(ref.shloka)} / {n(getChapter(ref.chapter)!.totalShlokas)}</Text>
@@ -69,7 +71,7 @@ export default function ShlokaDetailScreen() {
       </ScrollView>
       </View>
 
-      <View style={[styles.bar, { backgroundColor: t.card, borderColor: t.border }]}>
+      <View style={[styles.bar, { bottom: 14 + insets.bottom, backgroundColor: t.card, borderColor: t.border }]}>
         {!!note && <View pointerEvents="none" style={styles.toastWrap}><Text style={[styles.toast, { backgroundColor: t.text, color: t.bg, fontFamily: f.reg }]}>{note}</Text></View>}
         <Icon name="chevron-back-circle" onPress={() => go(prev)} disabled={!prev} color={t.accent} />
         <Icon name="remove-circle-outline" onPress={() => setFontScale(fontScale - 0.1)} />
